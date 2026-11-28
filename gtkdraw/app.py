@@ -2,17 +2,18 @@ import os
 import sys
 from pathlib import Path
 
-# WebKit renders with GL. On some GPUs GTK's Vulkan renderer cannot import those
-# frames and copies each one through the CPU, so prefer the GL renderer unless the
-# user chose one. Must be set before GTK is loaded.
-os.environ.setdefault("GSK_RENDERER", "ngl")
-
-import gi  # noqa: E402
+import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+# WebKit renders with GL. On some GPUs GTK's Vulkan renderer cannot import those
+# frames and copies each one through the CPU, so prefer the GL renderer unless the
+# user chose one. GTK picks the renderer when the first window is realized, so this
+# is early enough. GTK 4.24 calls it "gl" and warns about the old "ngl".
+os.environ.setdefault("GSK_RENDERER", "gl" if Gtk.get_minor_version() >= 24 else "ngl")
 
 from . import storage  # noqa: E402
 from .window import Window  # noqa: E402
