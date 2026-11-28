@@ -41,6 +41,11 @@ To install for the current user, with a desktop entry and file association:
     ./install.sh
     ./install.sh --uninstall
 
+To build the snap (uses LXD):
+
+    snapcraft pack
+    sudo snap install --dangerous ./gtkdraw_*.snap
+
 ## Translations
 
 Interface strings are English. Translations live in `gtkdraw/locale/<language>.json`,
@@ -48,7 +53,8 @@ mapping each English string to its translation; see `tr.json`.
 
 ## Notes
 
-GTKDraw sets `GSK_RENDERER=ngl` unless you set it yourself. On some GPUs, GTK's
+GTKDraw selects GTK's GL renderer (`GSK_RENDERER=gl`, or `ngl` before GTK 4.24)
+unless you set `GSK_RENDERER` yourself. On some GPUs, GTK's
 Vulkan renderer cannot import WebKit's frames and copies each one through the CPU.
 
 ## License

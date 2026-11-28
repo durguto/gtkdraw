@@ -1,0 +1,61 @@
+name: gtkdraw
+title: GTKDraw
+version: '0.3.1'
+summary: Edit Excalidraw drawings as local files
+description: |
+  GTKDraw is a GTK 4 and libadwaita app for editing Excalidraw drawings stored
+  as plain .excalidraw files. The canvas is Excalidraw; the sidebar, tabs, tool
+  bar, menus and dialogs are GTK. It works offline and follows the system theme,
+  accent color, font and language.
+
+  GTKDraw is not affiliated with the Excalidraw project.
+license: MIT
+website: https://durguto.com
+contact: https://github.com/durguto/gtkdraw/issues
+issues: https://github.com/durguto/gtkdraw/issues
+source-code: https://github.com/durguto/gtkdraw
+icon: data/com.durguto.GTKDraw.svg
+grade: stable
+confinement: strict
+base: core26
+
+apps:
+  gtkdraw:
+    command: bin/gtkdraw
+    desktop: usr/share/applications/com.durguto.GTKDraw.desktop
+    common-id: com.durguto.GTKDraw
+    extensions: [gnome]
+    slots:
+      - dbus-gtkdraw
+    plugs:
+      - home
+      - removable-media
+
+slots:
+  # GApplication owns its application ID on the session bus.
+  dbus-gtkdraw:
+    interface: dbus
+    bus: session
+    name: com.durguto.GTKDraw
+
+parts:
+  gtkdraw:
+    plugin: nil
+    source: .
+    source-type: local
+    build-snaps:
+      - node/22/stable
+    override-build: |
+      cd web
+      npm ci --ignore-scripts --no-audit --no-fund
+      npm run build
+      cd ..
+      install -d "$CRAFT_PART_INSTALL/lib" "$CRAFT_PART_INSTALL/bin" \
+                 "$CRAFT_PART_INSTALL/usr/share/applications"
+      cp -r gtkdraw "$CRAFT_PART_INSTALL/lib/"
+      rm -rf "$CRAFT_PART_INSTALL/lib/gtkdraw/__pycache__"
+      install -m 755 snap/local/launcher "$CRAFT_PART_INSTALL/bin/gtkdraw"
+      sed -e 's|^Exec=.*|Exec=gtkdraw %F|' \
+          -e 's|^Icon=.*|Icon=${SNAP}/lib/gtkdraw/icons/hicolor/scalable/apps/com.durguto.GTKDraw.svg|' \
+          data/com.durguto.GTKDraw.desktop \
+          > "$CRAFT_PART_INSTALL/usr/share/applications/com.durguto.GTKDraw.desktop"

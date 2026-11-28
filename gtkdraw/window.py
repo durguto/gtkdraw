@@ -3,7 +3,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from . import storage, theme
+from . import sandbox, storage, theme
 from .i18n import _
 from .document import Document
 from .sidebar import Sidebar
@@ -446,7 +446,7 @@ class Window(Adw.ApplicationWindow):
         Gtk.FileDialog(title=_("Choose the drawings folder")).select_folder(self, None, done)
 
     def _default_root(self):
-        root = Path.home() / "Drawings"
+        root = sandbox.home() / "Drawings"
         try:
             root.mkdir(exist_ok=True)
         except OSError as error:
@@ -593,9 +593,10 @@ class Window(Adw.ApplicationWindow):
 
         def trash():
             try:
-                Gio.File.new_for_path(str(path)).trash(None)
-            except GLib.Error as error:
-                self.toast(_("Could not move to trash: {error}").format(error=error.message))
+                sandbox.trash(path)
+            except (GLib.Error, OSError) as error:
+                message = error.message if isinstance(error, GLib.Error) else str(error)
+                self.toast(_("Could not move to trash: {error}").format(error=message))
                 return
             for doc in affected:
                 doc.dirty = doc.untouched = False
