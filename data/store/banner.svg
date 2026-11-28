@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2160" height="720" viewBox="0 0 1080 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34323b"/><stop offset="1" stop-color="#232127"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.1" fill="#ffffff" fill-opacity=".07"/></pattern>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4852"/><stop offset="1" stop-color="#2b2931"/></linearGradient>
+  </defs>
+  <rect width="1080" height="360" fill="url(#bg)"/>
+  <rect width="1080" height="360" fill="url(#dots)"/>
+
+  <!-- logo -->
+  <g transform="translate(92 108) scale(1.12)">
+    <rect x="12" y="16" width="104" height="104" rx="24" fill="#19181d"/>
+    <rect x="12" y="12" width="104" height="104" rx="24" fill="url(#t)"/>
+    <rect x="12.75" y="12.75" width="102.5" height="102.5" rx="23.25" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/>
+    <g fill="none" stroke="#f6f5f4" stroke-width="5">
+      <path d="M44.5 38h39M44.5 90h39M38 44.5v39M90 44.5v39"/>
+      <rect x="31.5" y="31.5" width="13" height="13" rx="3.5"/>
+      <rect x="31.5" y="83.5" width="13" height="13" rx="3.5"/>
+      <rect x="83.5" y="31.5" width="13" height="13" rx="3.5"/>
+      <rect x="83.5" y="83.5" width="13" height="13" rx="3.5"/>
+    </g>
+    <path d="M75.5 50.5C70 44.5 53.5 48 52 58.5 51 67 65.5 66.5 76 47.5L68.5 74c-2.5 8.5-16 11-17.5 4.5-1.3-6 14-9 31-19" fill="none" stroke="#f6f5f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="262" y="182" font-family="Ubuntu Sans" font-weight="600" font-size="58" fill="#f6f5f4">GTKDraw</text>
+  <text x="264" y="222" font-family="Ubuntu Sans" font-weight="400" font-size="22" fill="#f6f5f4" fill-opacity=".72">Excalidraw drawings as local files</text>
+
+  <!-- sketch: a small hand-drawn flow -->
+  <g fill="none" stroke="#f6f5f4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9">
+    <path d="M652 104c38-2 80-1 118 1 3 18 2 38 0 56-40 2-80 2-119 0-2-19-2-38 1-57z"/>
+    <path d="M654 106c36 1 76 0 114-2"/>
+    <path d="M846 98c30 1 62 0 92 2 2 22 1 44-1 64-31 1-62 1-92-1-1-21-1-43 1-65z" fill="#3584e4" fill-opacity=".55" stroke="#99c1f1"/>
+    <path d="M708 234c30-26 76-22 98 4 20 26-6 52-50 52s-74-30-48-56z"/>
+    <path d="M776 133c22-1 44 0 62 1"/>
+    <path d="M828 126l12 8-12 8"/>
+    <path d="M888 172c-4 38-30 66-76 76"/>
+    <path d="M826 238l-14 10 15 6"/>
+  </g>
+  <g font-family="Ubuntu Sans" font-style="italic" font-weight="300" font-size="20" fill="#f6f5f4" fill-opacity=".85" text-anchor="middle">
+    <text x="711" y="140">idea</text>
+    <text x="892" y="138">sketch</text>
+    <text x="757" y="268">saved</text>
+  </g>
+</svg>

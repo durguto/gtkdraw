@@ -3,14 +3,22 @@ title: GTKDraw
 version: '0.3.1'
 summary: Edit Excalidraw drawings as local files
 description: |
-  GTKDraw is a GTK 4 and libadwaita app for editing Excalidraw drawings stored
-  as plain .excalidraw files. The canvas is Excalidraw; the sidebar, tabs, tool
-  bar, menus and dialogs are GTK. It works offline and follows the system theme,
-  accent color, font and language.
+  GTKDraw opens a folder of .excalidraw files and lets you sketch in them. The
+  canvas is Excalidraw; the sidebar, tabs, tool bar, menus and dialogs are GTK 4
+  and libadwaita. It works offline and follows your light or dark style, accent
+  color, font and language.
+
+  - Your drawings folder in the sidebar, with subfolders as groups. Create,
+    rename, duplicate, move between groups or move to the trash.
+  - Open drawings in tabs; they reopen after a restart.
+  - Saves as you draw. If another program changes a drawing, GTKDraw reloads
+    it and never silently overwrites changes made elsewhere.
+  - Find drawings by name or by the text written in them.
+  - Keyboard shortcuts, touchpad pinch to zoom, PNG and SVG export.
 
   GTKDraw is not affiliated with the Excalidraw project.
 license: MIT
-website: https://durguto.com
+website: https://gtkdraw.durguto.com
 contact: https://github.com/durguto/gtkdraw/issues
 issues: https://github.com/durguto/gtkdraw/issues
 source-code: https://github.com/durguto/gtkdraw
