@@ -1,63 +1,80 @@
-# GTKDraw
+<p align="center">
+  <img src="data/com.durguto.GTKDraw.svg" width="96" height="96" alt="">
+</p>
 
-GTKDraw is a GTK 4 and libadwaita app for editing [Excalidraw](https://excalidraw.com)
-drawings stored as plain `.excalidraw` files on your disk.
+<h1 align="center">GTKDraw</h1>
 
-The canvas is Excalidraw, running in WebKitGTK. Everything around it is GTK: the
-folder sidebar, tabs, tool bar, menus and dialogs. It works offline and follows the
-system theme, accent color, font and language.
+<p align="center">
+  Edit <a href="https://excalidraw.com">Excalidraw</a> drawings as plain files, in a native GNOME app.<br>
+  <a href="https://gtkdraw.durguto.com">gtkdraw.durguto.com</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="data/screenshots/dark.png">
+  <img src="data/screenshots/light.png" alt="GTKDraw with a folder of drawings in the sidebar and a flowchart open on the canvas">
+</picture>
+
+GTKDraw opens a folder of `.excalidraw` files and lets you sketch in them. The canvas
+is Excalidraw, running in WebKitGTK; everything around it is GTK 4 and libadwaita:
+the sidebar, tabs, tool bar, menus and dialogs. It works offline and follows your
+light or dark style, accent color, font and language.
 
 GTKDraw is not affiliated with the Excalidraw project.
 
 ## Features
 
-- A folder of drawings in the sidebar, with groups (subfolders), drag and drop,
-  rename, duplicate and move to trash
-- Tabs, with session restore and reopening closed tabs
-- Autosave; files changed by other programs reload automatically, and a conflict
-  is never overwritten silently
-- Search across file names and the text inside drawings
-- PNG and SVG export
+- **Your files, your folders.** The sidebar shows a drawings folder with subfolders
+  as groups. Create, rename, duplicate, drag between groups or move to the trash.
+- **Tabs.** Open several drawings, reopen a closed one, and pick up where you left
+  off after a restart.
+- **Saves as you draw.** If another program changes a drawing, GTKDraw reloads it,
+  and it never silently overwrites changes made elsewhere.
+- **Search everything.** Find drawings by name or by the text written in them.
+- **Feels native.** GTK tool bar with shortcut hints, touchpad pinch to zoom,
+  keyboard shortcuts, PNG and SVG export.
 
-## Requirements
+## Install
 
-Ubuntu 26.04 or another distribution with GTK 4.10+, libadwaita 1.8+ and
-WebKitGTK 6.0:
+The snap is on its way to the Snap Store. Until then, build it from source.
 
-    sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0
+On Ubuntu 26.04, or any system with GTK 4.10+, libadwaita 1.8+ and WebKitGTK 6.0:
 
-Building the canvas also needs Node.js and npm.
+```sh
+sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0
+git clone https://github.com/durguto/gtkdraw && cd gtkdraw
+```
 
-## Building and running
+Building the canvas needs Node.js and npm:
 
-    cd web
-    npm ci --ignore-scripts
-    npm run build
-    cd ..
-    python3 -m gtkdraw
+```sh
+cd web && npm ci --ignore-scripts && npm run build && cd ..
+python3 -m gtkdraw
+```
 
-To install for the current user, with a desktop entry and file association:
+To install it for your user, with a desktop entry and `.excalidraw` file
+association, run `./install.sh`; `./install.sh --uninstall` removes it.
 
-    ./install.sh
-    ./install.sh --uninstall
+### Snap
 
-To build the snap (uses LXD):
+To build and install the snap locally (uses LXD):
 
-    snapcraft pack
-    sudo snap install --dangerous ./gtkdraw_*.snap
+```sh
+snapcraft pack
+sudo snap install --dangerous ./gtkdraw_*.snap
+```
 
 ## Translations
 
-Interface strings are English. Translations live in `gtkdraw/locale/<language>.json`,
-mapping each English string to its translation; see `tr.json`.
+Interface strings are English. Each translation is one JSON file in
+`gtkdraw/locale/`, mapping English strings to the translated ones;
+[`tr.json`](gtkdraw/locale/tr.json) is a complete example.
 
 ## Notes
 
 GTKDraw selects GTK's GL renderer (`GSK_RENDERER=gl`, or `ngl` before GTK 4.24)
-unless you set `GSK_RENDERER` yourself. On some GPUs, GTK's
-Vulkan renderer cannot import WebKit's frames and copies each one through the CPU.
+unless you set `GSK_RENDERER` yourself. On some GPUs, GTK's Vulkan renderer cannot
+import WebKit's frames and copies each one through the CPU.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Excalidraw is MIT licensed, Copyright (c) 2020
-Excalidraw.
+MIT, see [LICENSE](LICENSE). Excalidraw is MIT licensed, © 2020 Excalidraw.
