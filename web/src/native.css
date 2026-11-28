@@ -1,0 +1,124 @@
+/* --gtk-* variables come from theme.py and are mapped onto Excalidraw here. */
+:root { color-scheme: light dark; }
+body { background: var(--gtk-view_bg_color); font-family: var(--gtk-font, system-ui); }
+
+.excalidraw.excalidraw.excalidraw {
+  --ui-font: var(--gtk-font, system-ui), sans-serif;
+  --fg: var(--gtk-popover_fg_color);
+  --bg: var(--gtk-popover_bg_color);
+  --line: color-mix(in srgb, var(--fg) 15%, transparent);
+  --hover: color-mix(in srgb, var(--fg) 7%, transparent);
+  --press: color-mix(in srgb, var(--fg) 16%, transparent);
+  --checked: color-mix(in srgb, var(--fg) 12%, transparent);
+  --accent: var(--gtk-accent_bg_color);
+  --color-primary: var(--accent);
+  --color-primary-darker: var(--accent);
+  --color-primary-darkest: var(--accent);
+  --color-primary-hover: color-mix(in srgb, var(--accent) 90%, var(--fg));
+  --color-primary-light: color-mix(in srgb, var(--accent) 25%, var(--bg));
+  --color-primary-light-darker: color-mix(in srgb, var(--accent) 35%, var(--bg));
+  --color-brand-hover: var(--color-primary-hover);
+  --color-brand-active: var(--accent);
+  --color-logo-icon: var(--accent);
+  --color-promo: var(--accent);
+  --color-surface-primary-container: var(--checked);
+  --color-on-primary-container: var(--fg);
+  --color-on-surface: var(--fg);
+  --color-surface-lowest: var(--bg);
+  --color-surface-low: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  --color-surface-mid: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  --color-surface-high: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  --color-border-outline: color-mix(in srgb, var(--fg) 40%, var(--bg));
+  --color-border-outline-variant: color-mix(in srgb, var(--fg) 20%, var(--bg));
+  --color-disabled: color-mix(in srgb, var(--fg) 45%, var(--bg));
+  --color-slider-track: color-mix(in srgb, var(--fg) 15%, transparent);
+  --color-slider-thumb: var(--accent);
+  --color-danger: var(--gtk-destructive_color);
+  --color-danger-darker: var(--gtk-destructive_bg_color);
+  --color-danger-dark: var(--gtk-destructive_bg_color);
+  --text-primary-color: var(--fg);
+  --icon-fill-color: var(--fg);
+  --keybinding-color: color-mix(in srgb, var(--fg) 55%, transparent);
+  --default-bg-color: var(--gtk-view_bg_color);
+  --default-border-color: var(--line);
+  --island-bg-color: var(--bg);
+  --popup-bg-color: var(--bg);
+  --popup-secondary-bg-color: var(--color-surface-low);
+  --popup-text-color: var(--fg);
+  --popup-text-inverted-color: var(--bg);
+  --sidebar-bg-color: var(--gtk-sidebar_bg_color);
+  --sidebar-border-color: var(--line);
+  --dialog-border-color: var(--line);
+  --list-border-color: var(--line);
+  --input-bg-color: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  --input-hover-bg-color: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  --input-border-color: transparent;
+  --input-label-color: var(--fg);
+  --button-bg: color-mix(in srgb, var(--fg) 10%, transparent);
+  --button-hover-bg: var(--hover);
+  --button-active-bg: var(--press);
+  --button-active-border: transparent;
+  --button-color: var(--fg);
+  --button-hover-color: var(--fg);
+  --link-color: var(--gtk-accent_color);
+  --select-highlight-color: var(--accent);
+  --focus-highlight-color: var(--accent);
+  --border-radius-md: 6px;
+  --border-radius-lg: 12px;
+  --space-factor: 0.25rem;
+  --shadow-island: 0 1px 5px 1px rgb(0 0 0 / 9%), 0 2px 14px 3px rgb(0 0 0 / 5%), 0 0 0 1px var(--line);
+  --modal-shadow: 0 2px 8px 2px rgb(0 0 0 / 13%), 0 3px 20px 10px rgb(0 0 0 / 9%), 0 0 0 1px var(--line);
+  --color-selection: var(--gtk-accent_bg_color);
+  --theme-filter: var(--canvas-filter, none);
+  accent-color: var(--accent);
+}
+
+/* Replaced by GTK widgets. Hidden, but still clickable from script. */
+.excalidraw .App-menu_top .shapes-section,
+.excalidraw .main-menu-trigger,
+.excalidraw .layer-ui__wrapper__top-right,
+.excalidraw .layer-ui__wrapper__footer,
+.excalidraw .HintViewer,
+.excalidraw .welcome-screen-center { display: none !important; }
+
+.excalidraw .App-menu_top__left { gap: 0; row-gap: 0; }
+.excalidraw .App-menu__left {
+  border-radius: 12px;
+  margin-top: 0;
+}
+@media (max-width: 1060px) {
+  .excalidraw .App-menu__left { margin-top: 56px; }
+}
+.excalidraw .buttonList label,
+.excalidraw .buttonList button,
+.excalidraw .ExcButton,
+.excalidraw .dropdown-menu-button { border-radius: 6px; border-color: transparent; }
+.excalidraw .buttonList label.active,
+.excalidraw .buttonList button.active { background: var(--press); box-shadow: none; }
+.excalidraw .buttonList label.active svg,
+.excalidraw .buttonList button.active svg { color: var(--fg); }
+.excalidraw legend, .excalidraw .control-label { font-size: 12px; font-weight: 700; opacity: .75; }
+
+.excalidraw .context-menu {
+  border-radius: 15px; padding: 6px; border: 0; background: var(--bg); color: var(--fg);
+  box-shadow: var(--modal-shadow);
+}
+.excalidraw .context-menu-item { border-radius: 9px; padding: 8px 12px; color: var(--fg); }
+.excalidraw .context-menu-item:hover { background: var(--hover); color: var(--fg); }
+.excalidraw .context-menu-item.dangerous .context-menu-item__label { color: var(--gtk-destructive_color); }
+.excalidraw .context-menu-item-separator { border-color: var(--line); }
+.excalidraw .Modal__content, .excalidraw .dropdown-menu-container, .excalidraw .popover { border-radius: 15px; }
+.excalidraw .dropdown-menu-item { border-radius: 9px; }
+.excalidraw .default-sidebar, .excalidraw .sidebar { box-shadow: none; border-left: 1px solid var(--line); }
+.excalidraw button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: -2px; box-shadow: none; }
+.excalidraw .ttd-dialog-panel-button.excalidraw-button,
+.excalidraw .Dialog__action-button--primary { background: var(--accent); color: var(--gtk-accent_fg_color); border-color: transparent; border-radius: 9px; }
+.excalidraw .ttd-dialog-panel-button.excalidraw-button * { color: var(--gtk-accent_fg_color); }
+.excalidraw .library-menu-browse-button { color: var(--gtk-accent_fg_color) !important; border-radius: 9px; }
+.excalidraw .sidebar-tab-trigger, .excalidraw [role="tablist"] button { border-radius: 6px; }
+.excalidraw .sidebar [role="tablist"] button[data-state="active"], .excalidraw .sidebar [role="tablist"] .active { background: var(--press); color: var(--fg); }
+.excalidraw .library-menu-items__no-items .library-menu-items__no-items__label { color: var(--fg); }
+
+/* Narrow windows: keep only the bottom properties bar of the mobile layout. */
+.excalidraw.excalidraw--mobile .FixedSideContainer,
+.excalidraw.excalidraw--mobile .mobile-misc-tools-container { display: none !important; }

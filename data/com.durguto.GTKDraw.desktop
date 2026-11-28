@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=GTKDraw
+Comment=Edit Excalidraw drawings as local files
+Comment[tr]=Excalidraw çizimlerini yerel dosyalarla düzenle
+Exec=@BIN@ %F
+Icon=com.durguto.GTKDraw
+Terminal=false
+Categories=Graphics;GNOME;GTK;
+Keywords=excalidraw;drawing;diagram;whiteboard;
+Keywords[tr]=excalidraw;çizim;diyagram;whiteboard;
+MimeType=application/vnd.excalidraw+json;
+StartupNotify=true
