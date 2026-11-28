@@ -59,3 +59,18 @@ parts:
           -e 's|^Icon=.*|Icon=${SNAP}/lib/gtkdraw/icons/hicolor/scalable/apps/com.durguto.GTKDraw.svg|' \
           data/com.durguto.GTKDraw.desktop \
           > "$CRAFT_PART_INSTALL/usr/share/applications/com.durguto.GTKDraw.desktop"
+
+  # The libadwaita in gnome-core26 lacks Ubuntu's current Yaru patches, so on
+  # Ubuntu the app would get plain Adwaita colors instead of the system's Yaru
+  # ones. Ship the archive build in its own directory (the gnome extension
+  # removes copies at the platform's own paths) and load it first.
+  libadwaita:
+    plugin: nil
+    stage-packages:
+      - libadwaita-1-0
+    organize:
+      usr/lib/*/libadwaita-1.so.0*: lib/adwaita/
+      usr/share/doc/libadwaita-1-0/copyright: lib/adwaita/copyright
+    stage:
+      - lib/adwaita
+

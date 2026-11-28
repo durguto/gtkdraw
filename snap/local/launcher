@@ -1,5 +1,6 @@
 #!/bin/sh
-# Python, PyGObject and the GTK, libadwaita and WebKitGTK libraries all come
-# from the gnome-core26 platform snap.
+# Python, PyGObject, GTK and WebKitGTK come from the gnome-core26 platform snap.
+# libadwaita comes from lib/adwaita instead; see snapcraft.yaml.
+export LD_LIBRARY_PATH="$SNAP/lib/adwaita${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PYTHONPATH="$SNAP/lib${PYTHONPATH:+:$PYTHONPATH}"
 exec "$SNAP/gnome-platform/usr/bin/python3" -m gtkdraw "$@"
