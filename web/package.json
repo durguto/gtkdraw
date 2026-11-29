@@ -1,7 +1,6 @@
 {
   "name": "gtkdraw-web",
   "private": true,
-  "version": "0.3.1",
   "type": "module",
   "scripts": {
     "build": "node build.mjs"

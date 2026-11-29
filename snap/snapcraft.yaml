@@ -1,6 +1,6 @@
 name: gtkdraw
 title: GTKDraw
-version: '0.3.1'
+adopt-info: gtkdraw
 summary: Edit Excalidraw drawings as local files
 description: |
   GTKDraw opens a folder of .excalidraw files and lets you sketch in them. The
@@ -54,6 +54,8 @@ parts:
     build-snaps:
       - node/22/stable
     override-build: |
+      # The version lives in gtkdraw/__init__.py.
+      craftctl set version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' gtkdraw/__init__.py)"
       cd web
       npm ci --ignore-scripts --no-audit --no-fund
       npm run build

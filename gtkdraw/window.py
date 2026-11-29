@@ -3,7 +3,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from . import sandbox, storage, theme
+from . import __version__, sandbox, storage, theme
 from .i18n import _
 from .document import Document
 from .sidebar import Sidebar
@@ -724,7 +724,7 @@ class Window(Adw.ApplicationWindow):
     def _about(self):
         dialog = Adw.AboutDialog(
             application_name="GTKDraw", application_icon="com.durguto.GTKDraw",
-            version="0.3.1", comments=_("A native GNOME app for Excalidraw drawings."),
+            version=__version__, comments=_("A native GNOME app for Excalidraw drawings."),
             license_type=Gtk.License.MIT_X11)
         dialog.add_legal_section("Excalidraw", "Copyright (c) 2020 Excalidraw",
                                  Gtk.License.MIT_X11, None)
