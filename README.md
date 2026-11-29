@@ -63,11 +63,13 @@ snapcraft pack
 sudo snap install --dangerous ./gtkdraw_*.snap
 ```
 
-## Translations
+## Contributing
 
-Interface strings are English. Each translation is one JSON file in
-`gtkdraw/locale/`, mapping English strings to the translated ones;
-[`tr.json`](gtkdraw/locale/tr.json) is a complete example.
+Bug reports, translations and pull requests are welcome; see
+[CONTRIBUTING.md](CONTRIBUTING.md). Each translation is one JSON file in
+`gtkdraw/locale/`, and [`tr.json`](gtkdraw/locale/tr.json) is a complete example.
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Notes
 

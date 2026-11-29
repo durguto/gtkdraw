@@ -61,7 +61,9 @@ parts:
       npm run build
       cd ..
       install -d "$CRAFT_PART_INSTALL/lib" "$CRAFT_PART_INSTALL/bin" \
-                 "$CRAFT_PART_INSTALL/usr/share/applications"
+                 "$CRAFT_PART_INSTALL/usr/share/applications" \
+                 "$CRAFT_PART_INSTALL/usr/share/metainfo"
+      install -m 644 data/com.durguto.GTKDraw.metainfo.xml "$CRAFT_PART_INSTALL/usr/share/metainfo/"
       cp -r gtkdraw "$CRAFT_PART_INSTALL/lib/"
       rm -rf "$CRAFT_PART_INSTALL/lib/gtkdraw/__pycache__"
       install -m 755 snap/local/launcher "$CRAFT_PART_INSTALL/bin/gtkdraw"

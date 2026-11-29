@@ -16,13 +16,14 @@ if [ "${1:-}" = "--uninstall" ]; then
   rm -rf "$APP/gtkdraw"; rmdir "$APP" 2>/dev/null || true
   rm -f "$BIN" "$DATA/applications/$ID.desktop" "$DATA/mime/packages/gtkdraw-mime.xml" \
         "$DATA/icons/hicolor/scalable/apps/$ID.svg" \
-        "$DATA/icons/hicolor/symbolic/apps/$ID-symbolic.svg"
+        "$DATA/icons/hicolor/symbolic/apps/$ID-symbolic.svg" \
+        "$DATA/metainfo/$ID.metainfo.xml"
   refresh
   echo "Removed. Your drawings and settings were left alone."
   exit 0
 fi
 [ -f gtkdraw/web/index.html ] || { echo "Build first: cd web && npm ci --ignore-scripts && npm run build" >&2; exit 1; }
-mkdir -p "$APP" "$HOME/.local/bin" "$DATA/applications" "$DATA/mime/packages" "$DATA/icons/hicolor/scalable/apps" "$DATA/icons/hicolor/symbolic/apps"
+mkdir -p "$APP" "$HOME/.local/bin" "$DATA/applications" "$DATA/mime/packages" "$DATA/icons/hicolor/scalable/apps" "$DATA/icons/hicolor/symbolic/apps" "$DATA/metainfo"
 rm -rf "$APP/gtkdraw"
 cp -r gtkdraw "$APP/gtkdraw"
 rm -rf "$APP/gtkdraw/__pycache__"
@@ -41,5 +42,6 @@ mv "$DATA/applications/.$ID.tmp" "$ENTRY"
 cp "data/$ID.svg" "$DATA/icons/hicolor/scalable/apps/"
 cp "data/$ID-symbolic.svg" "$DATA/icons/hicolor/symbolic/apps/"
 cp data/gtkdraw-mime.xml "$DATA/mime/packages/"
+cp "data/$ID.metainfo.xml" "$DATA/metainfo/"
 refresh
 echo "Installed: $BIN"

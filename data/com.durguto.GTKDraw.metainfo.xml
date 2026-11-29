@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Oğuzhan Durgut -->
+<component type="desktop-application">
+  <id>com.durguto.GTKDraw</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>GTKDraw</name>
+  <summary>Edit Excalidraw drawings as local files</summary>
+  <developer id="com.durguto">
+    <name>Oğuzhan Durgut</name>
+  </developer>
+
+  <description>
+    <p>
+      GTKDraw opens a folder of .excalidraw files and lets you sketch in them. The
+      canvas is Excalidraw; the sidebar, tabs, tool bar, menus and dialogs are GTK 4
+      and libadwaita. It works offline and follows your light or dark style, accent
+      color, font and language.
+    </p>
+    <ul>
+      <li>Your drawings folder in the sidebar, with subfolders as groups</li>
+      <li>Drawings open in tabs, which reopen after a restart</li>
+      <li>Saves as you draw, and never silently overwrites changes made elsewhere</li>
+      <li>Find drawings by name or by the text written in them</li>
+      <li>Keyboard shortcuts, touchpad pinch to zoom, PNG and SVG export</li>
+    </ul>
+    <p>GTKDraw is not affiliated with the Excalidraw project.</p>
+  </description>
+
+  <launchable type="desktop-id">com.durguto.GTKDraw.desktop</launchable>
+  <provides>
+    <binary>gtkdraw</binary>
+    <mediatype>application/vnd.excalidraw+json</mediatype>
+  </provides>
+
+  <url type="homepage">https://gtkdraw.durguto.com</url>
+  <url type="bugtracker">https://github.com/durguto/gtkdraw/issues</url>
+  <url type="vcs-browser">https://github.com/durguto/gtkdraw</url>
+  <url type="contribute">https://github.com/durguto/gtkdraw/blob/main/CONTRIBUTING.md</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>A folder of drawings in the sidebar and a flowchart on the canvas</caption>
+      <image>https://raw.githubusercontent.com/durguto/gtkdraw/main/data/screenshots/light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Search by name or by the text inside drawings</caption>
+      <image>https://raw.githubusercontent.com/durguto/gtkdraw/main/data/screenshots/search.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Rename, duplicate or trash drawings from the sidebar</caption>
+      <image>https://raw.githubusercontent.com/durguto/gtkdraw/main/data/screenshots/files.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Export to PNG or SVG</caption>
+      <image>https://raw.githubusercontent.com/durguto/gtkdraw/main/data/screenshots/export.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The dark style</caption>
+      <image>https://raw.githubusercontent.com/durguto/gtkdraw/main/data/screenshots/dark.png</image>
+    </screenshot>
+  </screenshots>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#deddda</color>
+    <color type="primary" scheme_preference="dark">#2b2931</color>
+  </branding>
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.3.1" date="2026-11-29">
+      <description>
+        <p>First public release.</p>
+      </description>
+      <url type="details">https://github.com/durguto/gtkdraw/releases/tag/v0.3.1</url>
+    </release>
+  </releases>
+</component>

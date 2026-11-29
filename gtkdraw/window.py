@@ -4,8 +4,8 @@ from pathlib import Path
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from . import __version__, sandbox, storage, theme
-from .i18n import _
 from .document import Document
+from .i18n import _
 from .sidebar import Sidebar
 
 
@@ -679,8 +679,8 @@ class Window(Adw.ApplicationWindow):
                 color = dialog.choose_rgba_finish(result)
             except GLib.Error:
                 return
-            doc.command("background", "#%02x%02x%02x" % tuple(
-                round(c * 255) for c in (color.red, color.green, color.blue)))
+            doc.command("background", "#" + "".join(
+                f"{round(c * 255):02x}" for c in (color.red, color.green, color.blue)))
 
         Gtk.ColorDialog(title=_("Canvas background"), with_alpha=False).choose_rgba(
             self, rgba, None, done)

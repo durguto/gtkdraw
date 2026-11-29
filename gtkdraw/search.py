@@ -71,7 +71,7 @@ class Index:
                 for word in words:
                     if word in stem:
                         continue
-                    snippet = next(t for t, f in zip(texts, folded) if word in f)
+                    snippet = next(t for t, f in zip(texts, folded, strict=True) if word in f)
                     break
                 hits.append(Hit(path, snippet))
                 if len(hits) >= limit:

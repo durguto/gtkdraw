@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check gtkdraw
+      - name: Check translations are valid JSON
+        run: for f in gtkdraw/locale/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - name: Validate desktop file and AppStream metadata
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends appstream desktop-file-utils
+          desktop-file-validate data/com.durguto.GTKDraw.desktop
+          appstreamcli validate --no-net data/com.durguto.GTKDraw.metainfo.xml
+      - name: Check the version matches the changelog
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' gtkdraw/__init__.py)
+          grep -q "^## \[$version\]" CHANGELOG.md
+          grep -q "<release version=\"$version\"" data/com.durguto.GTKDraw.metainfo.xml
+
+  canvas:
+    name: Canvas
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+
+  snap:
+    name: Snap
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: snapcore/action-build@v1
+        id: build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: snap
+          path: ${{ steps.build.outputs.snap }}
+          retention-days: 14
